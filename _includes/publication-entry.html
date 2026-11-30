@@ -1,14 +1,22 @@
-<article class="publication-entry">
-  <h2 class="publication-entry__title">
-    <a href="{{ post.paper_url }}">{{ post.title }}</a>
-  </h2>
-  <p class="publication-entry__authors">{{ post.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+{% include base_path %}
+{% assign pub_link = post.paper_url | default: post.url | prepend: "" %}
+{% unless post.paper_url %}{% assign pub_link = base_path | append: post.url %}{% endunless %}
+<article class="publication-entry{% if include.compact %} publication-entry--compact{% endif %}">
+  <h3 class="publication-entry__title">
+    <a href="{{ pub_link }}">{{ post.title }}</a>
+  </h3>
+  {% if post.authors != "" %}<p class="publication-entry__authors">{{ post.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endif %}
   <p class="publication-entry__meta">
     <span class="publication-entry__venue">{{ post.venue }}</span>
     {% if post.award %}<span class="publication-entry__award">{{ post.award }}</span>{% endif %}
   </p>
+  {% if post.contribution %}<p class="publication-entry__contribution">{{ post.contribution }}</p>{% endif %}
+  {% if post.tldr and include.compact == nil %}<p class="publication-entry__tldr">{{ post.tldr }}</p>{% endif %}
+  {% if post.paper_url or post.code_url or post.openreview_url %}
   <p class="publication-entry__links">
     {% if post.paper_url %}<a href="{{ post.paper_url }}">Paper</a>{% endif %}
+    {% if post.openreview_url %}<a href="{{ post.openreview_url }}">OpenReview</a>{% endif %}
     {% if post.code_url %}<a href="{{ post.code_url }}">Code</a>{% endif %}
   </p>
+  {% endif %}
 </article>
