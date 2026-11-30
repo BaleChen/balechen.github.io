@@ -21,8 +21,7 @@ Check out our previous performances: [Instagram Archive](https://www.instagram.c
 
 ## Other Interests
 
-- Bouldering
-- Trekking and hiking
+- Rock climbing
 - Soccer
 
 ## My amazing friends!

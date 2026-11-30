@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Site theme (2026 update): "sandstone"
+   Warm paper ground, dark brown ink, clay-brown links, terracotta for the
+   one thing that must stand out. Serif headings, sans body text.
+   Every boxed element (internship note, news) uses the same surface style.
+   ========================================================================== */
+
+$paper: $background-color;          // #f6f0e6
+$surface: #ede4d4;                  // boxes, footer
+$line: $border-color;               // #ddd0bb
+$ink: $text-color;                  // #2e2620
+$muted-text: #74685b;
+$clay: $accent-color;               // #8a5533
+$terracotta: #a3402a;
+$pill-bg: #e6dbc8;
+$pill-ink: #5a4a3a;
+$award-bg: #f1d9cc;
+$award-ink: #963a21;
+$serif-display: "Source Serif 4", Georgia, serif;
+
+/* Base */
+html, body { background: $paper; }
+body { color: $ink; }
+
+h1, h2, h3,
+.page__title,
+.author__name,
+.masthead__menu-item--lg a {
+  font-family: $serif-display;
+}
+
+.page__title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.page__content h2,
+.archive h2.publication-section {
+  margin-top: 2em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid $line;
+  font-size: $type-size-4;
+  font-weight: 600;
+}
+
+/* Links: clay brown, underline on hover */
+.page__content a,
+.archive a {
+  color: $clay;
+  text-decoration: none;
+  &:hover { text-decoration: underline; color: darken($clay, 10%); }
+}
+
+/* Masthead */
+.masthead {
+  background: $paper;
+  border-bottom: 1px solid $line;
+}
+.greedy-nav {
+  background: $paper;
+  a { color: $muted-text; }
+  a:hover { color: $ink; }
+  .visible-links a:before { background: $clay; }
+  .masthead__menu-item--lg a { color: $ink; font-weight: 600; font-size: 1.1em; }
+  button { background: $clay; }
+  .hidden-links { background: $paper; border-color: $line; }
+}
+
+/* Sidebar */
+.author__avatar img { border-color: $line; }
+.author__name { font-weight: 600; color: $ink; }
+.author__bio,
+.author__cn_name { color: $muted-text; }
+.author__urls { background: $paper; }
+.author__urls a,
+.author__urls li { color: $ink; }
+.author__urls a:hover { color: $clay; text-decoration: none; }
+.author__urls .fa,
+.author__urls .fas,
+.author__urls .fab,
+.author__urls .ai { color: $muted-text !important; }
+
+/* Footer */
+.page__footer {
+  background: $surface;
+  border-top: 1px solid $line;
+  color: $muted-text;
+  a { color: $muted-text; }
+}
+
+/* Shared surface style for boxed content */
+%surface-box {
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: 6px;
+}
+
+/* Internship note */
+.notice--availability {
+  @extend %surface-box;
+  margin: 1.4em 0;
+  padding: 0.8em 1.1em;
+  p { margin: 0; }
+  strong { color: $terracotta; font-weight: 600; }
+}
+
+/* News: scrollable box with a date column */
+.news-list {
+  @extend %surface-box;
+  list-style: none;
+  margin: 0;
+  padding: 0 1em;
+  max-height: 16.5em;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: $line transparent;
+
+  li {
+    display: grid;
+    grid-template-columns: 5.5em 1fr;
+    gap: 0.75em;
+    margin: 0;
+    padding: 0.6em 0;
+    border-bottom: 1px solid $line;
+    line-height: 1.55;
+  }
+
+  li:last-child { border-bottom: none; }
+
+  .news-date {
+    color: $muted-text;
+    font-size: $type-size-6 * 1.2;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.1em;
+  }
+
+  @include breakpoint(max-width $small - 1px) {
+    li {
+      grid-template-columns: 1fr;
+      gap: 0.1em;
+    }
+  }
+}
+
+.page__content p.last-update,
+.last-update {
+  margin-top: 1em;
+  color: $muted-text;
+  font-size: $type-size-6;
+}
+
+/* Publications */
+.publication-scholar-note {
+  color: $muted-text;
+  font-size: $type-size-6;
+  margin-bottom: 0.5em;
+}
+
+.publication-entry {
+  margin: 0;
+  padding: 1.1em 0;
+  border-top: 1px solid $line;
+
+  p { margin: 0 0 0.35em; }
+
+  .publication-entry__title {
+    margin: 0 0 0.35em;
+    font-size: 1.1em;
+    font-weight: 600;
+    line-height: 1.4;
+    border: none;
+    padding: 0;
+
+    a { color: $ink; }
+    a:hover { color: $clay; text-decoration: none; }
+  }
+
+  .publication-entry__authors {
+    color: $muted-text;
+    font-size: $type-size-6 * 1.2;
+    strong { color: $ink; font-weight: 600; }
+  }
+
+  .publication-entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    margin: 0.5em 0;
+  }
+
+  .publication-entry__venue,
+  .publication-entry__award {
+    display: inline-block;
+    padding: 0.15em 0.6em;
+    border-radius: 4px;
+    font-size: $type-size-6;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .publication-entry__venue { background: $pill-bg; color: $pill-ink; }
+  .publication-entry__award { background: $award-bg; color: $award-ink; }
+
+  .publication-entry__contribution,
+  .publication-entry__tldr {
+    color: $muted-text;
+    font-size: $type-size-6 * 1.2;
+    line-height: 1.55;
+  }
+
+  .publication-entry__links {
+    margin-top: 0.5em;
+    a {
+      display: inline-block;
+      margin: 0 0.4em 0.3em 0;
+      padding: 0.1em 0.65em;
+      border: 1px solid $line;
+      border-radius: 4px;
+      font-size: $type-size-6;
+      font-weight: 600;
+      color: $clay;
+      &:hover {
+        background: $clay;
+        border-color: $clay;
+        color: $paper;
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+h2 + .publication-entry {
+  border-top: none;
+}
