@@ -26,8 +26,7 @@ If you have any thoughts on these, shoot me an email. I am always happy to chat!
 ## News
 
 <ul class="news-list">
-  <li><span class="news-date">Nov 2026</span><span><a href="{{ base_path }}/publication/20260115-c3">C³</a>, our work on automatically characterizing LLM error patterns, is accepted to EACL 2027 Findings!</span></li>
-  <li><span class="news-date">Sep 2026</span><span>Check out <a href="https://arxiv.org/abs/2609.38510">DEdit</a>, where a diffusion drafter iteratively edits its draft for speculative decoding, reaching about 6× speedup on Qwen3-4B and 8B (under review at ICLR 2027).</span></li>
+  <li><span class="news-date">Sep 2026</span><span>Checkout our new preprint, <a href="https://arxiv.org/abs/2609.38510">DEdit</a>, where a diffusion drafter iteratively edits its draft for speculative decoding.</span></li>
   <li><span class="news-date">Aug 2026</span><span><a href="https://arxiv.org/abs/2609.04108">Sequential Beats Joint</a>, on combining on-policy distillation and RLVR, is accepted to EMNLP 2026 Findings!</span></li>
   <li><span class="news-date">Jul 2026</span><span><a href="https://arxiv.org/abs/2601.13217">Mr Dre</a> is an <b>Oral</b> at ACL 2026, received the <b>SAC Highlight Award</b>, and was selected as a Best Paper candidate! Check out the <a href="https://arxiv.org/abs/2601.13217">paper</a> and <a href="https://github.com/BaleChen/Mr-Dre">code</a>.</span></li>
   <li><span class="news-date">Jun 2026</span><span>Returned to AWS as an Applied Science intern in New York, working on long-horizon agent efficiency (June to August 2026).</span></li>
